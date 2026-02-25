@@ -1,0 +1,69 @@
+local templePos = {x=152, y=51, z=7}
+local portalTemple = {x=146, y=48, z=7}
+
+-- CAMINHO ATÉ A ALAVANCA
+local path = {
+  {x=19988, y=18002, z=7},
+  {x=19990, y=18003, z=7},
+  {x=19992, y=18004, z=7},
+  {x=19994, y=18005, z=7},
+  {x=19995, y=18006, z=7}
+}
+
+local leverPos = {x=19996, y=18007, z=7}
+local huntPortal = {x=19997, y=18007, z=7}
+
+local step = 1
+
+macro(200, "Voltar Hunt Exclusiva", function()
+  local pos = player:getPosition()
+
+  -- =========================
+  -- TEMPLO
+  -- =========================
+  if getDistanceBetween(pos, templePos) <= 5 then
+    autoWalk(portalTemple)
+    step = 1
+    return
+  end
+
+  -- =========================
+  -- SEGUIR CAMINHO
+  -- =========================
+  if step <= #path then
+    if getDistanceBetween(pos, path[step]) > 1 then
+      autoWalk(path[step])
+    else
+      step = step + 1
+    end
+    return
+  end
+
+  -- =========================
+  -- IR PRA ALAVANCA
+  -- =========================
+  if getDistanceBetween(pos, leverPos) > 1 then
+    autoWalk(leverPos)
+    return
+  end
+
+  -- =========================
+  -- USAR ALAVANCA
+  -- =========================
+  local tile = g_map.getTile(leverPos)
+  if tile then
+    local thing = tile:getTopUseThing()
+    if thing then
+      g_game.use(thing)
+      delay(1000)
+    end
+  end
+
+  -- =========================
+  -- ENTRAR NO PORTAL
+  -- =========================
+  if getDistanceBetween(pos, huntPortal) > 0 then
+    autoWalk(huntPortal)
+    return
+  end
+end)

@@ -1,0 +1,28 @@
+-- cria botão na tela
+local lootMacro = macro(1000, "Auto Loot", function()
+    if not storage.autoLoot then return end
+
+    local playerPos = player:getPosition()
+    local radius = 1
+    local backpack = getBack()
+
+    if not backpack then return end
+
+    for x = -radius, radius do
+        for y = -radius, radius do
+            local tile = g_map.getTile({
+                x = playerPos.x + x,
+                y = playerPos.y + y,
+                z = playerPos.z
+            })
+
+            if tile then
+                local things = tile:getThings()
+
+                for _, thing in ipairs(things) do
+                    if thing:isItem() and thing:getId() ~= 0 then
+                        g_game.move(thing, backpack:getPosition(), thing:getCount())
+                    end
+                end
+            end
+        end

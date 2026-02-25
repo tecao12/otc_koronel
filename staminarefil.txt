@@ -1,0 +1,8 @@
+stamina = macro(200, function()
+    if player:getStamina() < 2401 then
+         use(3241) -- id do item de stamina
+    end
+end)
+addIcon("stamina", {item=3241, text="Stamina"}, function(icon, isOn)
+stamina.setOn(isOn)
+end)

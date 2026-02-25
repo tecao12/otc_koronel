@@ -1,0 +1,22 @@
+lootKey = macro(500,"SpellWand",function()
+local key_id = 651
+local loot_ids = {3366,11474,3414}
+local useDelay = 500 
+
+  local find = findItem(key_id)
+  if not find then return end
+  local wait = 0
+  for e, entry in pairs(loot_ids) do
+    schedule(wait,function()
+      local useTo = findItem(entry)
+      if useTo then
+        useWith(find,useTo)
+      end
+    end)
+    wait = wait + useDelay
+  end
+  delay(wait + useDelay)
+end)
+addIcon("SpellWand", {item={id = 651}, text="SELL", hotkey="F11"}, function(icon, isOn)
+lootKey.setOn(isOn)
+end)

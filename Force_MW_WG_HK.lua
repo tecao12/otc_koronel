@@ -1,10 +1,6 @@
 local mwHotkey = "f7"
 local wgHotkey = "f8"
 
---Join Discord server for free scripts
---https://discord.gg/RkQ9nyPMBH
---Made By VivoDibra
---Tested on vBot 4.8 / OTCV8 3.2 rev 4
 
 storage.mwPoses = storage.mwPoses or {}
 storage.wgPoses = storage.wgPoses or {}
@@ -97,7 +93,7 @@ addButton("", "Clean All Positions", function()
   storage.wgPoses = {}
 end)
 
---Join Discord server for free scripts
+
 --https://discord.gg/RkQ9nyPMBH
 --Made By VivoDibra
 --Tested on vBot 4.8 / OTCV8 3.2 rev 4
